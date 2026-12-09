@@ -14,14 +14,14 @@ export const DOMAIN_LIVE = false;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 
-const NAME = "HyperQuant";
-const SHORT = "HyperQuant";
+const NAME = "Hyperquant";
+const SHORT = "Hyperquant";
 const SLUG = "hyperquant";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "HYPT";
 const DOMAIN = "usehyperquant.xyz";
-/** X account of the project. Empty until the owner names one: every X link and meta tag stays hidden. */
-const X_HANDLE: string = "";
+/** X account of the project (https://x.com/use_hyperquant). Empty would hide every X link and meta tag. */
+const X_HANDLE: string = "use_hyperquant";
 
 export const BRAND = {
   name: NAME,
@@ -31,7 +31,7 @@ export const BRAND = {
   symbol: `$${TICKER}`,
   domain: DOMAIN,
   url: `https://${DOMAIN}`,
-  tokenName: "HyperQuant",
+  tokenName: "Hyperquant",
   slogan: "Publish software releases signed with SLH-DSA on Elysium.",
   tagline: "Anyone can check a download against the chain before running it.",
   /** Said early on every surface: what the product is, so the name is never read as a trading tool. */
@@ -42,8 +42,8 @@ export const BRAND = {
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
-  // Public source repository: not created yet (hidden while it is the bare host).
-  github: "https://github.com/",
+  // Public source repository (account id 334135195). The bare host would hide every link.
+  github: "https://github.com/usehyperquant/hyperquant",
   ca: CA,
   /** Fallback address for private security reports. */
   securityEmail: `security@${DOMAIN}`,
@@ -121,7 +121,7 @@ export function chartUrl(address: string): string | null {
 
 /**
  * The owner has not named a launchpad, so none is shown: the token page links the explorer and the DEXTools chart only.
- * HyperQuant never needs the token: registering, publishing, yanking and verifying all work without it.
+ * Hyperquant never needs the token: registering, publishing, yanking and verifying all work without it.
  */
 export const LAUNCHPAD = {
   name: "",

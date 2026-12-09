@@ -1,12 +1,14 @@
-# HyperQuant
+# Hyperquant
 
-HyperQuant ($HYPT) is a public registry of signed software releases on Elysium. A maintainer signs each release file with
+Hyperquant ($HYPT) is a public registry of signed software releases on Elysium. A maintainer signs each release file with
 SLH-DSA (the hash-based signature in NIST FIPS 205) and records the file's sha256 and the signature in a small contract;
 anyone who downloads the file can check it against the chain before running it, in the browser or with the `hypt` CLI.
 The signature is verified on the downloader's machine, not in the contract. "Quant" refers to post-quantum cryptography:
 this is not a trading tool, and it has no link to any other project with a similar name.
 
 Publish software releases signed with SLH-DSA on Elysium. Anyone can check a download against the chain before running it.
+
+Source: https://github.com/usehyperquant/hyperquant · Site: https://usehyperquant.xyz · X: https://x.com/use_hyperquant
 
 ## Read this before anything else
 
@@ -64,7 +66,7 @@ forge test --match-contract Fork --fork-url https://rpc.elysium.kinetiq.xyz
 
 9 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1:
 
-- `npm run typecheck` exit 0; `npm test` 63 pass / 0 fail. These include the NIST ACVP known-answer vectors for
+- `npm run typecheck` exit 0; `npm test` 64 pass / 0 fail. These include the NIST ACVP known-answer vectors for
   SLH-DSA-SHA2-128s (10 keyGen, 14 sigVer of which 12 must be refused, 3 deterministic sigGen), one-byte tamper checks
   on file and signature, key-file round trips, the verdict rules (unendorsed key never "verified", the strictest outcome
   across packages wins), the CLI's control-character filter and exit codes, and the same signed bytes from the site
@@ -160,7 +162,8 @@ The site offers to add it when you connect.
 
 ## Token
 
-$HYPT is the HyperQuant token on Elysium. Contract address: announced on https://usehyperquant.xyz/token at launch.
+$HYPT is the Hyperquant token on Elysium. Contract address: announced on https://usehyperquant.xyz/token and by
+[@use_hyperquant](https://x.com/use_hyperquant) at launch; any other address is not ours.
 It has no promised value, and nothing on the site needs it. Token features (a verified domain namespace and a paid CI
 webhook, both paid in $HYPT) are a Concept until they ship.
 
@@ -202,5 +205,5 @@ This project's original code is released under the [MIT License](LICENSE). Self-
 under the SIL Open Font License (`src/fonts/OFL-*.txt`). Wallet logos in `public/wallets/` belong to their projects and are
 used only to identify the wallet. The NIST ACVP test vectors in `src/lib/hypt/kat/` are public test data from NIST.
 SLH-DSA comes from the `@noble/post-quantum` npm package (MIT). NIST is named only as the publisher of FIPS 205; it has
-not reviewed or endorsed this project. The HyperQuant name, logo and artwork belong to the project and are not licensed
+not reviewed or endorsed this project. The Hyperquant name, logo and artwork belong to the project and are not licensed
 for reuse as a brand.

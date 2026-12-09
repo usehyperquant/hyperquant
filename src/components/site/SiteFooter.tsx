@@ -56,7 +56,7 @@ export function SiteFooter() {
               {hasGithub ? (
                 <li>
                   <a href={BRAND.github} target="_blank" rel="noreferrer">
-                    Source
+                    GitHub
                   </a>
                 </li>
               ) : null}

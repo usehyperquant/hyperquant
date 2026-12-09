@@ -1,4 +1,4 @@
-/* Line icons drawn for HyperQuant (24 grid, 1.6 stroke, currentColor). */
+/* Line icons drawn for Hyperquant (24 grid, 1.6 stroke, currentColor). */
 type P = { size?: number; className?: string };
 const S = ({ size = 16, className, children }: P & { children: React.ReactNode }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>

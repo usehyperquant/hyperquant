@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// hypt — HyperQuant release tool. Sign software releases with SLH-DSA-SHA2-128s (NIST FIPS 205) and check downloads against
+// hypt — Hyperquant release tool. Sign software releases with SLH-DSA-SHA2-128s (NIST FIPS 205) and check downloads against
 // HyptReleaseRegistry on Elysium. One file; its only libraries are @noble/post-quantum and @noble/hashes (bundled into the
 // published tarball by cli/build.mjs, so the tarball needs nothing else at run time).
 //
@@ -112,7 +112,7 @@ export async function encryptKey({ publicKey, secretKey, passphrase, label = "",
 }
 
 export async function decryptKey(f, passphrase) {
-  if (f?.format !== "hypt-key-v1" || f.algorithm !== "SLH-DSA-SHA2-128s") throw new Error("Not a HyperQuant key file.");
+  if (f?.format !== "hypt-key-v1" || f.algorithm !== "SLH-DSA-SHA2-128s") throw new Error("Not a Hyperquant key file.");
   if (keccak(unhex(f.publicKey)) !== f.keyHash.toLowerCase()) throw new Error("keyHash does not match the public key.");
   const k = await deriveKey(passphrase, unhex(f.kdf.salt), f.kdf.iterations);
   let sk;

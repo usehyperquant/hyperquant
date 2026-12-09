@@ -58,7 +58,7 @@ const CARDS = [
 ];
 
 const STATEMENT =
-  "Software is downloaded from mirrors, caches and package managers that the author does not control. A signature only helps if anyone can find the right key and check it. HyperQuant puts the key, the version and the file hash on a public chain, and leaves the checking to you.";
+  "Software is downloaded from mirrors, caches and package managers that the author does not control. A signature only helps if anyone can find the right key and check it. Hyperquant puts the key, the version and the file hash on a public chain, and leaves the checking to you.";
 
 const TERM = [
   { c: "p", t: "$ hypt verify ./hypt-cli-0.1.0.tgz --package hypt" },

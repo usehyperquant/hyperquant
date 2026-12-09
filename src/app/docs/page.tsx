@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHead } from "@/components/site/PageHead";
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { CONTRACTS, registryLive } from "@/config/contracts";
 import { pageMeta } from "@/lib/seo";
 
@@ -90,6 +90,18 @@ export default function DocsPage() {
           <a href="/api/proof">/api/proof</a> (deployment, counts, CLI releases, creation code hash), <a href="/api/health">/api/health</a>,{" "}
           <a href="/llms.txt">/llms.txt</a>, and <Link href="/evidence">Evidence</Link> for every transaction with its gas and fee.
         </p>
+        {hasGithub ? (
+          <>
+            <h2>Source code</h2>
+            <p data-testid="docs-source">
+              The contract, its tests, the hypt CLI and this site are open source (MIT) at{" "}
+              <a href={BRAND.github} target="_blank" rel="noreferrer">
+                {BRAND.github.replace("https://", "")}
+              </a>
+              .
+            </p>
+          </>
+        ) : null}
       </div>
     </>
   );

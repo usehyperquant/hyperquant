@@ -7,12 +7,12 @@ import { HOME_DESCRIPTION, HOME_TITLE, OG_ALT } from "./seo";
 
 const root = path.resolve(__dirname, "../..");
 
-// No model runs anywhere in HyperQuant, and the copy never claims artificial intelligence.
+// No model runs anywhere in Hyperquant, and the copy never claims artificial intelligence.
 // The two-letter abbreviation is built from parts so this file does not contain it either.
 const ABBREV = new RegExp(`\\b${"A"}${"I"}\\b`);
 
 test("title, slogan and descriptions make no artificial-intelligence claim", () => {
-  assert.equal(HOME_TITLE, "HyperQuant | Publish software releases signed with SLH-DSA on Elysium");
+  assert.equal(HOME_TITLE, "Hyperquant | Publish software releases signed with SLH-DSA on Elysium");
   for (const s of [BRAND.slogan, BRAND.category, BRAND.description, HOME_DESCRIPTION, OG_ALT]) {
     assert.doesNotMatch(s, ABBREV, s);
   }

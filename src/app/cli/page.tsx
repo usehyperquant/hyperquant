@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHead } from "@/components/site/PageHead";
 import { NotDeployed, Unreachable } from "@/components/registry/States";
 import { CopyChip } from "@/components/site/CaCopy";
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { CLI_PACKAGE, cliTarballPath } from "@/config/contracts";
 import { getIndex } from "@/lib/server/registry";
 import { safeText } from "@/lib/hypt/text";
@@ -84,6 +84,18 @@ hypt selftest
 hypt verify ./download.tgz --package ${CLI_PACKAGE}`}
           </pre>
         </section>
+        {hasGithub ? (
+          <section data-testid="cli-source">
+            <h2 className="h3">Source</h2>
+            <p className="small muted" style={{ marginTop: 8 }}>
+              The CLI is the single file <span className="mono">cli/hypt.mjs</span> in the public repository{" "}
+              <a href={BRAND.github} target="_blank" rel="noreferrer">
+                {BRAND.github.replace("https://", "")}
+              </a>
+              , next to the contract, the site and the tests. Read it before you run it.
+            </p>
+          </section>
+        ) : null}
         <section>
           <h2 className="h3">Commands</h2>
           <pre className="term" style={{ marginTop: 12 }}>

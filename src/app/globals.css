@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * HyperQuant visual language, measured from the UI reference (referensi/recon-ui/NOTES.txt): near-black ground, Inter for
+ * Hyperquant visual language, measured from the UI reference (referensi/recon-ui/NOTES.txt): near-black ground, Inter for
  * text and Geist Mono for captions/code, a floating nav pill, launcher-style windows with hairline borders and 16 px radii,
  * coral accent with green/yellow/blue status colours. Motion plan: referensi/recon-ui/MOTION.txt.
  * Status colours: green = verified, coral = mismatch / yanked, yellow = needs attention, blue = information.
@@ -25,7 +25,7 @@
   --dim: #6a6b6c;
   --faint: #434345;
   --light: #e6e6e6;
-  --coral: #ff6363;
+  --coral: #ff6362; /* brand red, measured from the owner's HYPERQUANT.png (every opaque pixel is #FF6362) */
   --green: #59d499;
   --blue: #56c2ff;
   --yellow: #ffc531;

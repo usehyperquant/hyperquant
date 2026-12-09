@@ -65,7 +65,7 @@ export async function encryptKey(p: { publicKey: Uint8Array; secretKey: Uint8Arr
 export function checkKeyFile(v: unknown): string | null {
   const f = v as Partial<KeyFile> | null;
   if (!f || typeof f !== "object") return "Not a key file.";
-  if (f.format !== "hypt-key-v1" || f.algorithm !== ALGORITHM) return "Not a HyperQuant SLH-DSA-SHA2-128s key file.";
+  if (f.format !== "hypt-key-v1" || f.algorithm !== ALGORITHM) return "Not a Hyperquant SLH-DSA-SHA2-128s key file.";
   if (typeof f.publicKey !== "string" || !/^0x[0-9a-f]{64}$/i.test(f.publicKey)) return "Public key is malformed.";
   if (typeof f.keyHash !== "string" || keyHashOf(toBytes(f.publicKey)).toLowerCase() !== f.keyHash.toLowerCase()) return "keyHash does not match the public key.";
   if (!f.kdf || f.kdf.name !== "PBKDF2-SHA256" || !Number.isInteger(f.kdf.iterations) || f.kdf.iterations < 100_000 || f.kdf.iterations > 10_000_000) return "Unsupported key derivation settings.";

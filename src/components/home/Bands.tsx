@@ -41,7 +41,7 @@ export function Bands() {
       ctx.clearRect(0, 0, w, h);
       const drift = reduced ? 0 : window.scrollY * 0.25;
       const breathe = reduced ? 0 : Math.sin(t / 6366) * w * 0.02;
-      ctx.fillStyle = "#ff6363";
+      ctx.fillStyle = "#ff6362";
       for (let y = 0; y < h; y += cell) {
         const shift = (h - y) * tan * 0.55 - drift * 0.6;
         for (let x = 0; x < w; x += cell) {

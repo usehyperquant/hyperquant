@@ -1,4 +1,4 @@
-// Collects the compiled HyperQuant contract into one generated file used by the app and
+// Collects the compiled Hyperquant contract into one generated file used by the app and
 // scripts/verify-deployment.mjs:
 //   src/lib/contracts/artifacts.json  (abi, creation + runtime bytecode, named immutable ranges)
 // Run after a forge build:

@@ -31,6 +31,15 @@ export default function TokenPage() {
                 ? `This is the only address of ${BRAND.symbol}. Any other contract using the name is not ours. We never DM first.`
                 : `The token has not launched: the address above says TBA until the owner publishes it here. Any ${BRAND.symbol} contract you see before that is not ours.`}
             </p>
+            {BRAND.hasX ? (
+              <p className="small muted" data-testid="token-x">
+                Official X account:{" "}
+                <a href={BRAND.x} target="_blank" rel="noreferrer">
+                  {BRAND.xHandle}
+                </a>
+                . The address is only ever announced there and on this page.
+              </p>
+            ) : null}
             {TOKEN.isLive ? (
               <div className="btn-row">
                 <a className="btn" href={TOKEN.explorerUrl ?? "#"} target="_blank" rel="noreferrer">

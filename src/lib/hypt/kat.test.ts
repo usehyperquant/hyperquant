@@ -7,7 +7,7 @@ import { releaseMessage } from "./message";
 import { sha256Hex } from "./verify";
 
 /*
- * Known-answer tests for the exact parameter set HyperQuant uses (SLH-DSA-SHA2-128s, pure, FIPS 205) from the NIST ACVP
+ * Known-answer tests for the exact parameter set Hyperquant uses (SLH-DSA-SHA2-128s, pure, FIPS 205) from the NIST ACVP
  * vectors the library itself is tested with (kat/slh-dsa-sha2-128s.json names the source), plus the tamper checks the site
  * shows: one changed byte in the file or in the signature must fail.
  */

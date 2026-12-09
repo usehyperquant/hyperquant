@@ -2,7 +2,7 @@ import { isAddress } from "@/config/brand";
 import deployment from "@/config/deployment.json";
 
 /*
- * HyperQuant's own contract on Elysium (chain 99901).
+ * Hyperquant's own contract on Elysium (chain 99901).
  *   registry  HyptReleaseRegistry (+ internal library HyptVersion, inlined): package → controller + SLH-DSA key hash, strictly
  *             increasing versions with file sha256 and the signature in the event log, permanent yanks, key rotation with an
  *             optional endorsement by the previous key, two-step handover. No owner, admin, fee, funds or upgrade path.

@@ -1,5 +1,5 @@
 /*
- * The exact bytes a HyperQuant maintainer signs. Mirrors HyptReleaseRegistry.releaseMessage / rotationMessage and the CLI
+ * The exact bytes a Hyperquant maintainer signs. Mirrors HyptReleaseRegistry.releaseMessage / rotationMessage and the CLI
  * (cli/hypt.mjs builds the same strings; message.test.ts pins them against the contract's own output for a fixed address).
  * UTF-8, newline separated, lower-case hex, no 0x on hashes, 0x on the registry address.
  */

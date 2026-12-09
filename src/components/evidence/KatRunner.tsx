@@ -11,7 +11,7 @@ type Kat = {
 type Line = { group: string; tcId: number; ok: boolean; note: string };
 
 /*
- * Runs the NIST ACVP known-answer vectors for SLH-DSA-SHA2-128s (the parameter set HyperQuant uses) with the same library
+ * Runs the NIST ACVP known-answer vectors for SLH-DSA-SHA2-128s (the parameter set Hyperquant uses) with the same library
  * build the verify page uses, in this browser, on request. The vectors (about 420 KB) load only when the button is pressed.
  */
 export function KatRunner() {

@@ -19,3 +19,14 @@ test("no launchpad link is shown while the owner has not named one", () => {
   if (LAUNCHPAD.name) return;
   assert.equal(buyUrl(), null);
 });
+
+test("display name, X account and public repository match the owner's profiles", async () => {
+  const { hasGithub } = await import("../config/brand");
+  assert.equal(BRAND.name, "Hyperquant");
+  assert.equal(BRAND.tokenName, "Hyperquant");
+  assert.equal(BRAND.hasX, true);
+  assert.equal(BRAND.x, "https://x.com/use_hyperquant");
+  assert.equal(BRAND.xHandle, "@use_hyperquant");
+  assert.equal(BRAND.github, "https://github.com/usehyperquant/hyperquant");
+  assert.equal(hasGithub, true);
+});
