@@ -17,8 +17,10 @@ This repository is the working code behind https://usehyperquant.xyz.
 - **What runs today.** The site (verify page, package pages, maintainer console, evidence page), the `HyptReleaseRegistry`
   contract with its tests, and the `hypt` CLI. SLH-DSA-SHA2-128s keys are made in the browser or the CLI and encrypted
   with the maintainer's passphrase (PBKDF2-SHA256 600,000 rounds, AES-256-GCM); the site never receives a secret key.
-- **The contract is not deployed yet.** Until it is, every page that reads the registry says "not deployed yet", and the
-  one-click check on `/verify` says "no release published yet". No page shows sample data in the meantime.
+- **The contract is live on Elysium.** `HyptReleaseRegistry` is at `0xe9c7c5599056805ed664fb841b82ef9b7724f527` (block
+  20,980,947), with its source matched on Sourcify and on the Elysium explorer. No release is published yet, so the
+  one-click check on `/verify` says "no release published yet" until the first real publish of the `hypt` CLI. No page
+  shows sample data in the meantime.
 - **What the contract does and does not do.** It records package name → controlling account → hash of the current
   signing key, strictly increasing versions with the file sha256 and the 7,856-byte signature (in the event log),
   permanent yanks with a reason, key rotation (optionally endorsed by the previous key) and a two-step handover. It does
@@ -80,7 +82,15 @@ forge test --match-contract Fork --fork-url https://rpc.elysium.kinetiq.xyz
   the browser suite (21 checks) verified the published CLI tarball in one click (green), the same file with one byte
   changed (red), an unendorsed key (amber), an unpinned match (blue), created a key and published and yanked from the
   browser wallet, and ran the NIST vectors in the browser (27/27).
-- Not run: anything against a deployed mainnet contract, because there is none yet.
+- The mainnet deployment (9 Dec 2026): `HyptReleaseRegistry` at `0xe9c7c5599056805ed664fb841b82ef9b7724f527`, tx
+  `0x55a7af5cd141084c3f8ba19169765a96150602c234f8427605d90b4782a49df1`, block 20,980,947. The receipt says status 1,
+  1,692,127 gas at 0.5014 gwei (0.000848 HYPE). `npm run verify-deployment` printed MATCH (runtime byte for byte, creation
+  input exactly this build). Sourcify: match on runtime and creation
+  (https://repo.sourcify.dev/99901/0xe9c7c5599056805ed664fb841b82ef9b7724f527); the Elysium explorer answered
+  "Pass - Verified".
+- `npm run cli:release` built `public/releases/hypt-cli-0.1.0.tgz` with that registry baked in: 23,878 bytes, sha256
+  `867be16c357e3e89e594abb8e153f96c8e748359a619220d33efd9be22a2c374`, the same bytes on a second build.
+- Not run yet: a publish on mainnet. No package is registered and no release is published at this snapshot.
 
 ## Look at the site
 
@@ -119,7 +129,7 @@ it cannot move the cursor or change the terminal's colours. The CLI never holds 
 
 | Contract | Address | Explorer |
 |---|---|---|
-| HyptReleaseRegistry | not deployed yet | — |
+| HyptReleaseRegistry | `0xe9c7c5599056805ed664fb841b82ef9b7724f527` | [elysium.kinetiq.xyz](https://elysium.kinetiq.xyz/address/0xe9c7c5599056805ed664fb841b82ef9b7724f527) · [Sourcify](https://repo.sourcify.dev/99901/0xe9c7c5599056805ed664fb841b82ef9b7724f527) |
 
 `HyptReleaseRegistry` (with the internal library `HyptVersion`) stores, per package: controller, key hashes in order,
 releases (version, sha256, key index, time, yank time) and a pending controller. Names are 2–40 characters of `a–z`,

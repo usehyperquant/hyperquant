@@ -1,6 +1,6 @@
 {
-  "note": "HyptReleaseRegistry on Elysium (99901). Empty until the owner deploys it from the localhost-only /deploy page. Read by src/config/contracts.ts and baked into the hypt CLI by cli/build.mjs.",
-  "registry": "",
-  "block": 0,
-  "tx": ""
+  "note": "HyptReleaseRegistry on Elysium (99901), deployed by the owner on 9 Dec 2026 and checked with npm run verify-deployment (MATCH). Read by src/config/contracts.ts and baked into the hypt CLI by cli/build.mjs.",
+  "registry": "0xe9c7c5599056805ed664fb841b82ef9b7724f527",
+  "block": 20980947,
+  "tx": "0x55a7af5cd141084c3f8ba19169765a96150602c234f8427605d90b4782a49df1"
 }
