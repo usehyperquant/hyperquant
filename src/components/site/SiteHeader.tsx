@@ -3,12 +3,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BRAND } from "@/config/brand";
+import { BRAND, CHAIN } from "@/config/brand";
+import { CONTRACTS, CONTRACT_NAME, registryLive } from "@/config/contracts";
 import { NAV } from "@/config/nav";
 import { CaBox } from "@/components/site/CaCopy";
 import { CloseIcon, MenuIcon } from "@/components/site/Icons";
 import { Mark } from "@/components/site/Mark";
 import { NavWallet } from "@/components/wallet/WalletButton";
+
+/** Shown only once HyptReleaseRegistry has an address in src/config/deployment.json; links to its page on the explorer. */
+function RegistryChip({ className = "", testid }: { className?: string; testid: string }) {
+  if (!registryLive()) return null;
+  return (
+    <a className={`reg-chip ${className}`} href={`${CHAIN.explorer}/address/${CONTRACTS.registry}`} target="_blank" rel="noreferrer" title={`${CONTRACT_NAME} ${CONTRACTS.registry}`} data-testid={testid}>
+      <span className="dot" aria-hidden="true" />
+      Registry live
+    </a>
+  );
+}
 
 export function SiteHeader() {
   const path = usePathname();
@@ -40,6 +52,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="hdr-tools">
+            <RegistryChip className="hdr-reg" testid="registry-header" />
             <CaBox compact className="hdr-ca" testid="ca-header" />
             <NavWallet />
             <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)} data-testid="menu-btn">
@@ -53,7 +66,8 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
-          <div style={{ marginTop: 16 }}>
+          <div style={{ marginTop: 16, display: "grid", gap: 8, justifyItems: "start" }}>
+            <RegistryChip testid="registry-drawer" />
             <CaBox testid="ca-drawer" />
           </div>
         </div>

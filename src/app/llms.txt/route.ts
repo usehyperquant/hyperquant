@@ -19,7 +19,12 @@ export function GET() {
     `Roadmap (planned items are labelled planned): ${BRAND.url}/roadmap`,
     `Proof of deployment: ${BRAND.url}/api/proof`,
     `Health: ${BRAND.url}/api/health`,
-    `HyptReleaseRegistry: ${registryLive() ? CONTRACTS.registry : "not deployed yet"}`,
+    ...(registryLive()
+      ? [
+          `HyptReleaseRegistry: ${CONTRACTS.registry} on ${CHAIN.name} (chain ${CHAIN.id}), deployed in block ${CONTRACTS.block} by tx ${CONTRACTS.tx}`,
+          `HyptReleaseRegistry source (Sourcify): https://repo.sourcify.dev/${CHAIN.id}/${CONTRACTS.registry}`,
+        ]
+      : ["HyptReleaseRegistry: not deployed yet"]),
     `${BRAND.symbol} token: ${TOKEN.isLive ? `${BRAND.ca} (${TOKEN.explorerUrl}), the only address of the token` : "address not published yet"}`,
     ...(hasGithub ? [`Source: ${BRAND.github}`] : []),
     ...(BRAND.hasX ? [`X: ${BRAND.x}`] : []),

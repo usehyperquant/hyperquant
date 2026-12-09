@@ -55,7 +55,7 @@ async function build() {
     chain: { name: CHAIN.name, expectedChainId: CHAIN.id, chainIdFromRpc: chainId, latestBlock: latest, explorer: CHAIN.explorer },
     contracts: {
       [CONTRACT_NAME]: registryLive()
-        ? { address: CONTRACTS.registry, deployBlock: CONTRACTS.block, deployTx: CONTRACTS.tx || null, hasCode: code, events: `${CHAIN.explorer}/address/${CONTRACTS.registry}?tab=logs` }
+        ? { address: CONTRACTS.registry, deployBlock: CONTRACTS.block, deployTx: CONTRACTS.tx || null, hasCode: code, events: `${CHAIN.explorer}/address/${CONTRACTS.registry}?tab=logs`, source: `https://repo.sourcify.dev/${CHAIN.id}/${CONTRACTS.registry}` }
         : { address: null, status: "not deployed yet" },
     },
     registry: index ? totals(index) : { status: state.status },

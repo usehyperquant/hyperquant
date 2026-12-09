@@ -1509,6 +1509,47 @@
     }
   }
 
+  /* ---------------- registry status chip (header) ---------------- */
+  .reg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid rgb(89 212 153 / 0.35);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .reg-chip:hover {
+    border-color: rgb(89 212 153 / 0.7);
+  }
+  .reg-chip .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgb(89 212 153 / 0.18);
+  }
+  /* The bar is capped at ~1200px: with the chip in it, the nav links give up 2px each side so the CA box keeps its text. */
+  .hdr-bar:has(.hdr-reg) .nav a {
+    padding: 6px 8px;
+  }
+  @media (min-width: 1241px) and (max-width: 1399px) {
+    .hdr-reg {
+      display: none;
+    }
+  }
+  @media (max-width: 520px) {
+    .hdr-reg {
+      display: none;
+    }
+  }
+
   /* ---------------- CA chip ---------------- */
   .ca {
     display: flex;
