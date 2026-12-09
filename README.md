@@ -68,12 +68,12 @@ forge test --match-contract Fork --fork-url https://rpc.elysium.kinetiq.xyz
 
 9 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1:
 
-- `npm run typecheck` exit 0; `npm test` 64 pass / 0 fail. These include the NIST ACVP known-answer vectors for
+- `npm run typecheck` exit 0; `npm test` 66 pass / 0 fail. These include the NIST ACVP known-answer vectors for
   SLH-DSA-SHA2-128s (10 keyGen, 14 sigVer of which 12 must be refused, 3 deterministic sigGen), one-byte tamper checks
   on file and signature, key-file round trips, the verdict rules (unendorsed key never "verified", the strictest outcome
   across packages wins), the CLI's control-character filter and exit codes, and the same signed bytes from the site
   library, the CLI and the contract.
-- `next build`: 27 routes.
+- `next build`: 26 routes (the localhost-only deploy page was removed once the registry was live and verified).
 - `forge test`: 29 unit and fuzz tests, 2 invariants, 1 fork test against Elysium. Measured execution gas on the fork:
   registerPackage 210,419; first publish 183,993; next publish 159,007; yank 9,803; endorsed rotation 154,979.
   Deployment: 1,691,651 gas, 7,615 bytes of creation code. The bytecode uses no PUSH0, MCOPY, TLOAD or TSTORE (Elysium
@@ -189,8 +189,9 @@ webhook, both paid in $HYPT) are a Concept until they ship.
    | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Shared rate-limit counters | REST URL and token of a Redis-compatible store |
    | `STORE_KEY_PREFIX` | Key prefix in that store | short text ending in `:` |
 
-2. Deploy the contract: `npm run build && npm start`, open http://localhost:4940/deploy (that page answers only on
-   localhost) and send the creation transaction from your wallet. No constructor arguments.
+2. Deploy the contract from your own wallet: send a contract-creation transaction whose data is the `creation` field of
+   `contracts.HyptReleaseRegistry` in `src/lib/contracts/artifacts.json` (no constructor arguments), or run
+   `forge create src/HyptReleaseRegistry.sol:HyptReleaseRegistry` in `contracts/` with the same compiler settings.
 3. Put the address, block and transaction hash into `src/config/deployment.json`, run `npm run verify-deployment`, then
    `npm run cli:release` (builds the CLI with that address and copies the tarball to `public/releases/`).
 4. Register the package `hypt` and publish the tarball's version from `/publish` (or with the CLI), commit the tarball,
