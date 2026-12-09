@@ -172,8 +172,9 @@ The site offers to add it when you connect.
 
 ## Token
 
-$HYPT is the Hyperquant token on Elysium. Contract address: announced on https://usehyperquant.xyz/token and by
-[@use_hyperquant](https://x.com/use_hyperquant) at launch; any other address is not ours.
+$HYPT is the Hyperquant token on Elysium. Contract address: `0x2972c285ba39709bda25f640300fe8d5c8451b2b`
+(name in the contract "Hyper Quant", 18 decimals, launched on Montra), the same address shown on
+https://usehyperquant.xyz/token and by [@use_hyperquant](https://x.com/use_hyperquant); any other address is not ours.
 It has no promised value, and nothing on the site needs it. Token features (a verified domain namespace and a paid CI
 webhook, both paid in $HYPT) are a Concept until they ship.
 

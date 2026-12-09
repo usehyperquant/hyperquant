@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHead } from "@/components/site/PageHead";
 import { CaBox } from "@/components/site/CaCopy";
-import { BRAND, CHAIN, TOKEN, chartUrl } from "@/config/brand";
+import { BRAND, CHAIN, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 import { TILE_SRC } from "@/config/brandAssets";
 import { pageMeta } from "@/lib/seo";
 
@@ -13,6 +13,7 @@ export const metadata = pageMeta({
 
 export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
+  const launchpad = buyUrl();
   return (
     <>
       <PageHead kicker="Token" title={`${BRAND.symbol}, the ${BRAND.name} token.`}>
@@ -28,7 +29,7 @@ export default function TokenPage() {
             <CaBox testid="token-ca" />
             <p className="small muted">
               {TOKEN.isLive
-                ? `This is the only address of ${BRAND.symbol}. Any other contract using the name is not ours. We never DM first.`
+                ? `This is the only address of ${BRAND.symbol} on ${CHAIN.name} (name in the contract: "${BRAND.onChainTokenName}"). Any other contract using the name is not ours. We never DM first.`
                 : `The token has not launched: the address above says TBA until the owner publishes it here. Any ${BRAND.symbol} contract you see before that is not ours.`}
             </p>
             {BRAND.hasX ? (
@@ -45,6 +46,11 @@ export default function TokenPage() {
                 <a className="btn" href={TOKEN.explorerUrl ?? "#"} target="_blank" rel="noreferrer">
                   View on the explorer
                 </a>
+                {launchpad ? (
+                  <a className="btn" href={launchpad} target="_blank" rel="noreferrer">
+                    Open on {LAUNCHPAD.name}
+                  </a>
+                ) : null}
                 {chart ? (
                   <a className="btn" href={chart} target="_blank" rel="noreferrer">
                     Chart on DEXTools

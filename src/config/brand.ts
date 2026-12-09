@@ -2,8 +2,11 @@
 // To publish the real contract address, replace the value of CA below. The header pill, the footer, the token page
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not published yet".
 
-/** Contract address of $HYPT on Elysium. "TBA" until the owner publishes it (the token does not exist yet). */
-const CA: string = "TBA";
+/**
+ * Contract address of $HYPT on Elysium, published by the owner on 10 Dec 2026. On chain: symbol HYPT, name "Hyper Quant"
+ * (with a space; the brand stays "Hyperquant"), 18 decimals, 1,000,000,000 supply.
+ */
+const CA: string = "0x2972c285ba39709bda25f640300fe8d5c8451b2b";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
@@ -32,6 +35,8 @@ export const BRAND = {
   domain: DOMAIN,
   url: `https://${DOMAIN}`,
   tokenName: "Hyperquant",
+  /** Name stored in the token contract itself, shown only where the on-chain name is quoted. */
+  onChainTokenName: "Hyper Quant",
   slogan: "Publish software releases signed with SLH-DSA on Elysium.",
   tagline: "Anyone can check a download against the chain before running it.",
   /** Said early on every surface: what the product is, so the name is never read as a trading tool. */
@@ -120,15 +125,18 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * The owner has not named a launchpad, so none is shown: the token page links the explorer and the DEXTools chart only.
- * Hyperquant never needs the token: registering, publishing, yanking and verifying all work without it.
+ * $HYPT was launched on Montra (montramarkets.xyz), checked on 10 Dec 2026: the creation tx 0xd3709fd5…5af1 calls the Montra
+ * factory 0x38d3ef3a06d18fa3286fb5deafe611be725fcd15, the token is an EIP-1167 proxy of 0x10b0292f…f55f deployed by that
+ * factory, and api.montramarkets.xyz/api/tokens/<CA> lists it (name "Hyper Quant", symbol HYPT, Uniswap v4 pool).
+ * Hyperquant is not affiliated with Montra and never needs the token: registering, publishing, yanking and verifying all
+ * work without it.
  */
 export const LAUNCHPAD = {
-  name: "",
-  tokenUrl: (address: string) => chartUrl(address) ?? "",
+  name: "Montra",
+  tokenUrl: (address: string) => `https://montramarkets.xyz/token/${address.toLowerCase()}`,
 } as const;
 
-/** Launchpad link for the token, or null while no launchpad is named (or the CA is not set). */
+/** Launchpad link for the token, or null while the CA is not set. */
 export function buyUrl(): string | null {
   return isAddress(BRAND.ca) && LAUNCHPAD.name ? LAUNCHPAD.tokenUrl(BRAND.ca) : null;
 }

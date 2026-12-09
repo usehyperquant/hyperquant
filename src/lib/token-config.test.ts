@@ -15,9 +15,13 @@ test("before the owner publishes a CA, the token reads as not live and nothing l
   assert.equal(buyUrl(), null);
 });
 
-test("no launchpad link is shown while the owner has not named one", () => {
-  if (LAUNCHPAD.name) return;
-  assert.equal(buyUrl(), null);
+test("the published CA is the owner's $HYPT address and the launchpad link opens it on Montra", () => {
+  assert.equal(BRAND.ca, "0x2972c285ba39709bda25f640300fe8d5c8451b2b");
+  assert.equal(TOKEN.isLive, true);
+  assert.equal(BRAND.onChainTokenName, "Hyper Quant");
+  assert.equal(LAUNCHPAD.name, "Montra");
+  assert.equal(buyUrl(), "https://montramarkets.xyz/token/0x2972c285ba39709bda25f640300fe8d5c8451b2b");
+  assert.equal(chartUrl(BRAND.ca), "https://www.dextools.io/app/en/elysium/pair-explorer/0x2972c285ba39709bda25f640300fe8d5c8451b2b");
 });
 
 test("display name, X account and public repository match the owner's profiles", async () => {
