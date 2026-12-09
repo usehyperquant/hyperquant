@@ -68,7 +68,7 @@ forge test --match-contract Fork --fork-url https://rpc.elysium.kinetiq.xyz
 
 9 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1:
 
-- `npm run typecheck` exit 0; `npm test` 66 pass / 0 fail. These include the NIST ACVP known-answer vectors for
+- `npm run typecheck` exit 0; `npm test` 68 pass / 0 fail. These include the NIST ACVP known-answer vectors for
   SLH-DSA-SHA2-128s (10 keyGen, 14 sigVer of which 12 must be refused, 3 deterministic sigGen), one-byte tamper checks
   on file and signature, key-file round trips, the verdict rules (unendorsed key never "verified", the strictest outcome
   across packages wins), the CLI's control-character filter and exit codes, and the same signed bytes from the site
