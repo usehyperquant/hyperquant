@@ -9,6 +9,7 @@ import { browserRpc, VERIFY_ENDPOINTS } from "@/lib/hypt/chainRpc";
 import { buildIndex, getLogsSplit, nameHashOf, type ReleaseView } from "@/lib/hypt/registry";
 import { releaseMessage, validName } from "@/lib/hypt/message";
 import { toBytes, verify } from "@/lib/hypt/slh";
+import { plainError } from "@/lib/hypt/plainError";
 import { safeText } from "@/lib/hypt/text";
 import { sha256Hex, verifyDigestOnChain, type Match, type VerifyResult } from "@/lib/hypt/verify";
 
@@ -20,7 +21,10 @@ import { sha256Hex, verifyDigestOnChain, type Match, type VerifyResult } from "@
  */
 
 type CliState = { status: "loading" } | { status: "none" } | { status: "error"; error: string } | { status: "ready"; release: ReleaseView; count: number };
-type Run = { label: string; bytes: number; result: VerifyResult; flipped?: { offset: number; signatureHolds: boolean; original: ReleaseView } } | { label: string; error: string };
+type Run =
+  | { label: string; bytes: number; result: VerifyResult; flipped?: { offset: number; signatureHolds: boolean; original: ReleaseView } }
+  | { label: string; bytes: number; digest: string; notDeployed: true }
+  | { label: string; error: string };
 
 async function keyFor(registry: Hex, release: ReleaseView): Promise<Hex | null> {
   const head = Number(BigInt((await browserRpc("eth_blockNumber", [])) as string));
@@ -55,7 +59,7 @@ export function VerifyPanel({ pinned: pinnedFromUrl = null, lockPackage = false 
         if (!alive) return;
         setCli(usable.length ? { status: "ready", release: usable[usable.length - 1], count: p!.releases.length } : { status: "none" });
       } catch (e) {
-        if (alive) setCli({ status: "error", error: e instanceof Error ? e.message.slice(0, 160) : "read failed" });
+        if (alive) setCli({ status: "error", error: plainError(e) });
       }
     })();
     return () => {
@@ -65,6 +69,12 @@ export function VerifyPanel({ pinned: pinnedFromUrl = null, lockPackage = false 
 
   const check = useCallback(
     async (label: string, data: Uint8Array, only: string | null, flipped?: { offset: number; original: ReleaseView }) => {
+      // No registry address, no lookup: show the file's sha256 and say there is nothing on chain yet (never call the chain
+      // with an empty address).
+      if (!registryLive()) {
+        setRun({ label, bytes: data.length, digest: await sha256Hex(data), notDeployed: true });
+        return;
+      }
       setBusy(label);
       try {
         const digest = await sha256Hex(data);
@@ -78,7 +88,7 @@ export function VerifyPanel({ pinned: pinnedFromUrl = null, lockPackage = false 
         }
         setRun({ label, bytes: data.length, result, flipped: flip });
       } catch (e) {
-        setRun({ label, error: e instanceof Error ? safeText(e.message, 200) : "The chain could not be read." });
+        setRun({ label, error: safeText(plainError(e), 220) });
       } finally {
         setBusy(null);
       }
@@ -99,7 +109,7 @@ export function VerifyPanel({ pinned: pinnedFromUrl = null, lockPackage = false 
       const data = await fetchCli(cli.release);
       await check(`hypt-cli-${cli.release.version}.tgz, downloaded from this site`, data, CLI_PACKAGE);
     } catch (e) {
-      setRun({ label: `hypt-cli-${cli.release.version}.tgz`, error: e instanceof Error ? safeText(e.message) : "download failed" });
+      setRun({ label: `hypt-cli-${cli.release.version}.tgz`, error: safeText(plainError(e), 220) });
     }
   }
 
@@ -114,7 +124,7 @@ export function VerifyPanel({ pinned: pinnedFromUrl = null, lockPackage = false 
       changed[offset] ^= 0x01;
       await check(`hypt-cli-${cli.release.version}.tgz with byte ${offset.toLocaleString("en-US")} changed`, changed, CLI_PACKAGE, { offset, original: cli.release });
     } catch (e) {
-      setRun({ label: "changed copy", error: e instanceof Error ? safeText(e.message) : "download failed" });
+      setRun({ label: "changed copy", error: safeText(plainError(e), 220) });
     }
   }
 
@@ -136,7 +146,7 @@ export function VerifyPanel({ pinned: pinnedFromUrl = null, lockPackage = false 
     : cli.status === "loading"
       ? "Reading the hypt package from the chain…"
       : cli.status === "error"
-        ? `The chain could not be read just now: ${cli.error}`
+        ? cli.error
         : cli.status === "none"
           ? "No release published yet: the hypt CLI has not been published on chain, so there is nothing real to check against."
           : `Uses hypt ${safeText(cli.release.version, 32)}: sha256 ${shortAddress(cli.release.digest, 10, 8)}, published in block ${cli.release.block.toLocaleString("en-US")}.`;
@@ -239,6 +249,26 @@ function Result({ run, onRecheck }: { run: Run; onRecheck: (pkg: string) => void
         </div>
       </div>
     );
+  if ("notDeployed" in run)
+    return (
+      <div style={{ display: "grid", gap: 14 }}>
+        <div className="verdict blue" data-testid="verdict" data-verdict="not-deployed">
+          <span className="ic">?</span>
+          <div>
+            <h3>Nothing on chain to compare with yet</h3>
+            <p>HyptReleaseRegistry is not deployed yet, so there is nothing on chain to compare this file with. Its sha256 is below.</p>
+          </div>
+        </div>
+        <dl className="meta panel" style={{ whiteSpace: "normal" }}>
+          <dt>File</dt>
+          <dd>
+            {run.label} · {kb(run.bytes)}
+          </dd>
+          <dt>sha256</dt>
+          <dd data-testid="digest">{run.digest}</dd>
+        </dl>
+      </div>
+    );
   const { result } = run;
   const pinned = result.onlyPackage;
   const first = result.matches.find((m) => m.verdict === result.verdict) ?? result.matches[0];
@@ -248,7 +278,7 @@ function Result({ run, onRecheck }: { run: Run; onRecheck: (pkg: string) => void
   let body = "";
   let verdictKey: string = result.verdict;
   if (result.verdict === "unknown") {
-    title = pinned ? `Not a release of ${safeText(pinned, 40)}` : "No release has this file";
+    title = pinned ? `Not a published release of ${safeText(pinned, 40)}` : "Not a published release";
     body = pinned
       ? `No release of the package "${safeText(pinned, 40)}" on chain has this file's sha256. Do not treat this file as that package's release.`
       : "No release on chain has this file's sha256. Nobody published this exact file in the registry.";
