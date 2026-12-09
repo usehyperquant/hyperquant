@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-e2e
+out
+*.tsbuildinfo
+.env*
+!.env.example
+contracts/out
+contracts/cache
+contracts/lib
+.DS_Store
+cli/dist

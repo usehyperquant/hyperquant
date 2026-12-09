@@ -1,0 +1,134 @@
+// Single place to change project identity. Everything on the site reads from here.
+// To publish the real contract address, replace the value of CA below. The header pill, the footer, the token page
+// and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not published yet".
+
+/** Contract address of $HYPT on Elysium. "TBA" until the owner publishes it (the token does not exist yet). */
+const CA: string = "TBA";
+
+/**
+ * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
+ * out of search with noindex) instead of redirecting to a domain that does not serve the site.
+ * 9 Dec 2026: usehyperquant.xyz answered NXDOMAIN over DNS-over-HTTPS (not registered yet).
+ */
+export const DOMAIN_LIVE = false;
+
+export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
+
+const NAME = "HyperQuant";
+const SHORT = "HyperQuant";
+const SLUG = "hyperquant";
+/** Shown upper case everywhere. The only place the ticker is written. */
+const TICKER = "HYPT";
+const DOMAIN = "usehyperquant.xyz";
+/** X account of the project. Empty until the owner names one: every X link and meta tag stays hidden. */
+const X_HANDLE: string = "";
+
+export const BRAND = {
+  name: NAME,
+  short: SHORT,
+  slug: SLUG,
+  ticker: TICKER,
+  symbol: `$${TICKER}`,
+  domain: DOMAIN,
+  url: `https://${DOMAIN}`,
+  tokenName: "HyperQuant",
+  slogan: "Publish software releases signed with SLH-DSA on Elysium.",
+  tagline: "Anyone can check a download against the chain before running it.",
+  /** Said early on every surface: what the product is, so the name is never read as a trading tool. */
+  oneLine: `${NAME} ($${TICKER}): signed software releases on Elysium`,
+  category: "Signed software releases",
+  chainName: "Elysium",
+  description: `${NAME} is a public registry of software releases on Elysium. Maintainers sign each release file with SLH-DSA (NIST FIPS 205, a hash-based signature) and record its sha256 in HyptReleaseRegistry; anyone can drop a download on the verify page or run "hypt verify" to check it against the chain. The signature is checked in your browser or the CLI, not in the contract. "Quant" refers to post-quantum cryptography.`,
+  x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
+  hasX: X_HANDLE.length > 0,
+  xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
+  // Public source repository: not created yet (hidden while it is the bare host).
+  github: "https://github.com/",
+  ca: CA,
+  /** Fallback address for private security reports. */
+  securityEmail: `security@${DOMAIN}`,
+} as const;
+
+/** True once BRAND.github points at an actual repository, not the bare host. */
+export const hasGithub = /^https:\/\/github\.com\/[^/]+\/[^/]+/.test(BRAND.github);
+
+// Public endpoint by default. An operator can point the site at a private RPC with ELYSIUM_RPC_URL (server) /
+// NEXT_PUBLIC_ELYSIUM_RPC_URL (browser). Both are optional.
+const PUBLIC_RPC = "https://rpc.elysium.kinetiq.xyz";
+
+/*
+ * Elysium facts checked from this machine on 9 Dec 2026: chain id 0x1863d (99901), gas token HYPE, head block ~20.9 M, the
+ * public RPC answers CORS from any origin (the verify page reads it straight from the browser), eth_getLogs over wide ranges.
+ * No Chainlink on Elysium, so nothing is priced in USD.
+ */
+export const CHAIN = {
+  id: 99901,
+  hex: "0x1863d",
+  name: "Elysium",
+  nativeSymbol: "HYPE",
+  decimals: 18,
+  publicRpc: PUBLIC_RPC,
+  rpc: process.env.NEXT_PUBLIC_ELYSIUM_RPC_URL || PUBLIC_RPC,
+  /** Read fallback for the browser (the public host; a private endpoint, when set, is tried first). */
+  fallbackRpc: PUBLIC_RPC,
+  explorer: "https://elysium.kinetiq.xyz",
+} as const;
+
+/** wallet_addEthereumChain parameters: the gas token is named HYPE, never "Ether". */
+export function addChainParams() {
+  return {
+    chainId: CHAIN.hex,
+    chainName: CHAIN.name,
+    rpcUrls: [CHAIN.publicRpc],
+    blockExplorerUrls: [CHAIN.explorer],
+    nativeCurrency: { name: CHAIN.nativeSymbol, symbol: CHAIN.nativeSymbol, decimals: CHAIN.decimals },
+  };
+}
+
+/** RPC for server code: the private endpoint when set, else the public one. */
+export function serverRpc() {
+  return process.env.ELYSIUM_RPC_URL || process.env.NEXT_PUBLIC_ELYSIUM_RPC_URL || PUBLIC_RPC;
+}
+
+export const TOKEN = {
+  get isLive() {
+    return isAddress(BRAND.ca);
+  },
+  get explorerUrl() {
+    return isAddress(BRAND.ca) ? explorerToken(BRAND.ca) : null;
+  },
+};
+
+export function explorerAddress(address: string) {
+  return `${CHAIN.explorer}/address/${address}`;
+}
+export function explorerToken(address: string) {
+  return `${CHAIN.explorer}/token/${address}`;
+}
+export function explorerTx(hash: string) {
+  return `${CHAIN.explorer}/tx/${hash}`;
+}
+export function shortAddress(address: string, head = 6, tail = 4) {
+  if (address.length <= head + tail + 2) return address;
+  return `${address.slice(0, head)}…${address.slice(-tail)}`;
+}
+
+/** Chart links: DEXTools (the owner's choice for charts), Elysium slug "elysium". */
+export const DEXTOOLS_CHAIN = "elysium";
+export function chartUrl(address: string): string | null {
+  return isAddress(address) ? `https://www.dextools.io/app/en/${DEXTOOLS_CHAIN}/pair-explorer/${address.toLowerCase()}` : null;
+}
+
+/**
+ * The owner has not named a launchpad, so none is shown: the token page links the explorer and the DEXTools chart only.
+ * HyperQuant never needs the token: registering, publishing, yanking and verifying all work without it.
+ */
+export const LAUNCHPAD = {
+  name: "",
+  tokenUrl: (address: string) => chartUrl(address) ?? "",
+} as const;
+
+/** Launchpad link for the token, or null while no launchpad is named (or the CA is not set). */
+export function buyUrl(): string | null {
+  return isAddress(BRAND.ca) && LAUNCHPAD.name ? LAUNCHPAD.tokenUrl(BRAND.ca) : null;
+}

@@ -1,0 +1,6 @@
+{
+  "note": "HyptReleaseRegistry on Elysium (99901). Empty until the owner deploys it from the localhost-only /deploy page. Read by src/config/contracts.ts and baked into the hypt CLI by cli/build.mjs.",
+  "registry": "",
+  "block": 0,
+  "tx": ""
+}
